@@ -224,14 +224,10 @@ int main()
     std::cout << '\n';
     std::cout << '\n';
 
-    libusb_device_descriptor *dev_desc = nullptr;
+    libusb_device_descriptor *dev_desc;
     libusb_device *stDev = libusb_get_device(stHandle);
 
-    if (libusb_get_device_descriptor(stDev, &dev_desc) < 0 || dev_desc == nullptr)
-    {
-        std::cout << "Unable to get device descriptor\n";
-        return 1;
-    }
+    libusb_get_device_descriptor(stDev, dev_desc);
 
     u_int8_t flag_check = 0b00000000;
 
